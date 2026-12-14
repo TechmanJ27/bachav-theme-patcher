@@ -28,7 +28,8 @@ int main(void) {
   }
   fprintf("bool cmd_themes_style(int argc, char* argv[]) {\n" +
     "\tif (argc < 2 || argc > 4) {\n\t\tprintf(\"Invalid number of args\");\n\t\tbreak;\n}\n" +
-    "\tif (argv[1] == \"use\") {\n\t\tif (!has(themes, argv[2]) { printf(\"\") }activeTheme = argv[2])
+    "\tif (argv[1] == \"use\") {\n\t\tif (!has(themes, argv[2]) { printf(\"Invalid theme\"); }\n\t\tactiveTheme = argv[2]);\n" +
+    "\t} else if (argv[1] == \"new\")"S
   
   
   return 0;
