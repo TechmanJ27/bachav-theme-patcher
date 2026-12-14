@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <stdbool.h>
+#include <unistd.h>
+#include <limits.h>
+
+int main(void) {
+  printf("Bachav Source Directory: ");
+  char path[512];
+  while (fgets(path, sizeof path, stdin) == nullptr) {}
+  FILE *fptr = fopen(path + "/commands.h", 'w');
+  if (fptr == null) {
+    printf("Failed to open commands.h");
+    return -1;
+  }
+  char line[256];
+  while (fgets(line, sizeof line, fptr) != "bool cmd_ver(int argc, char* argv[]);") {}
+  fprintf(fptr, "\nbool cmd_themes_style(int argc, char* argv[]);\n");
+  while (fgets(line, sizeof line, fptr) != "static const struct builtin_command builtin_commands[] = {") {}
+  fprintf(fptr, "\n  {\"style\",  cmd_themes_style,      \"Create and/or set terminal styles\"},\n");
+
+  FILE *fptr = fopen(path + "/commands.c", 'a');
+  if (fptr == null) {
+    printf("Failed to open commands.c");
+    return -1;
+  }
+  fprintf("bool cmd_themes_style(int argc, char* argv[]) {\n" +
+    "
+  
+  
+  return 0;
+}
