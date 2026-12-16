@@ -15,6 +15,7 @@ int main(void) {
     printf("Failed to open commands.h");
     return -1;
   }
+  fprintf(hfptr, "#include \"themes.h\"\n");
   char line[256];
   while (fgets(line, sizeof line, hfptr) != "bool cmd_ver(int argc, char* argv[]);") {}
   fprintf(hfptr, "\nbool cmd_themes_style(int argc, char* argv[]);\n");
@@ -30,12 +31,12 @@ int main(void) {
   fprintf(cfptr, "bool cmd_themes_style(int argc, char* argv[]) {\n" +
     "\tif (argc < 2 || argc > 4) {\n\t\tprintf(\"Invalid number of args\");\n\t\tbreak;\n}\n" +
     "\tif (argv[1] == \"use\") {\n\t\tif (!has(themes, argv[2]) { printf(\"Invalid theme\"); return false; }\n\t\tactiveTheme = argv[2]);\n" +
-    "\t} else if (argv[1] == \"new\") {\n\t\tstring name = argv[2];\n\t\tif (has(themes, argv[2]) { printf(\"Name already taken\"); return false; }\n" + 
-    "\t\t");
+    "\t} else if (argv[1] == \"new\") {\n\t\tstring name = argv[2];\n\t\tif (has(themes, argv[2])) { printf(\"Name already taken\"); return false; }\n" + 
+    "\t\tnewTheme(argv[2], argv[3], argv[4]);\n\t}\n}");
   fclose(cfptr);
 
   FILE *tofptr = fopen(path + "/themes.c", 'w');
-  if (fptr == null) {
+  if (tofptr == null) {
     printf("Failed to create and open themes.c");
     return -1;
   }
@@ -49,6 +50,22 @@ int main(void) {
   
   fclose(fromfptr);
   fclose(tofptr);
+
+  FILE *tohfptr = fopen(path + "/themes.h", 'w');
+  if (tohfptr == null) {
+    printf("Failed to create and open themes.h");
+    return -1;
+  }
+  FILE *fromhfptr = fopen(path + "../bachav-theme-patcher/themes.h");
+
+  char copyhLine[256];
+
+  while (fgets(copyhLine, sizeof copyhLine, fromhfptr) != -1) {
+    fprintf(tohfptr, copyhLine);
+  }
+  
+  fclose(fromhfptr);
+  fclose(tohfptr);
 
   return 0;
 }
